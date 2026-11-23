@@ -21,6 +21,9 @@ import {
   BriefcaseBusiness,
   FolderCode,
   CreditCard,
+  KeyRound,
+  Copy,
+  Check,
 } from "lucide-react";
 
 const getTechIcon = (tag) => {
@@ -191,6 +194,16 @@ function ProjectCard({ project, index, dict }) {
   const challengeImpactLabel =
     dict?.challengeImpactLabel || "Technical Challenge & Impact";
   const architectureLabel = dict?.architectureLabel || "Architecture";
+  const demoAccountLabel = dict?.demoAccountLabel || "Demo Account";
+  const demoCredentials = data.demoCredentials;
+  const [copiedField, setCopiedField] = useState(null);
+
+  const handleCopy = (text, field) => {
+    if (!text) return;
+    navigator.clipboard.writeText(text);
+    setCopiedField(field);
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
   return (
     <motion.div
@@ -376,6 +389,65 @@ function ProjectCard({ project, index, dict }) {
                   {description}
                 </p>
               </div>
+
+              {demoCredentials && (
+                <div className="mb-5 rounded-2xl border border-surface-border bg-brand-blue/5 p-4">
+                  <div className="flex items-center gap-1.5 font-mono text-xs font-bold uppercase tracking-wider text-brand-blue mb-2.5">
+                    <KeyRound className="h-3.5 w-3.5" />
+                    <span>{demoAccountLabel}</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                    {demoCredentials.email && (
+                      <div className="flex items-center justify-between gap-2 rounded-xl border border-surface-border bg-surface px-3 py-2">
+                        <div className="truncate">
+                          <span className="text-[10px] font-mono uppercase text-muted block">
+                            Username / Email
+                          </span>
+                          <span className="font-mono font-semibold text-brand-text select-all">
+                            {demoCredentials.email}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(demoCredentials.email, "email")}
+                          className="p-1 rounded-lg hover:bg-surface-strong text-muted hover:text-brand-text transition-colors"
+                          title="Copy Username"
+                        >
+                          {copiedField === "email" ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-500" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    )}
+                    {demoCredentials.password && (
+                      <div className="flex items-center justify-between gap-2 rounded-xl border border-surface-border bg-surface px-3 py-2">
+                        <div className="truncate">
+                          <span className="text-[10px] font-mono uppercase text-muted block">
+                            Password
+                          </span>
+                          <span className="font-mono font-semibold text-brand-text select-all">
+                            {demoCredentials.password}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(demoCredentials.password, "password")}
+                          className="p-1 rounded-lg hover:bg-surface-strong text-muted hover:text-brand-text transition-colors"
+                          title="Copy Password"
+                        >
+                          {copiedField === "password" ? (
+                            <Check className="h-3.5 w-3.5 text-emerald-500" />
+                          ) : (
+                            <Copy className="h-3.5 w-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
 
               {tags.length > 0 && (
                 <div className="mb-6">

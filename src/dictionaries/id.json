@@ -67,7 +67,12 @@
           "Mengembangkan dashboard responsif (kepatuhan SLA, backlog tiket) serta menerapkan Role-Based Access Control (RBAC) dan isolasi data yang aman.",
           "Mengoptimalkan performa dan UX menggunakan komponen UI reusable, input debouncing, dan virtualisasi."
         ],
-        "technologies": ["Next.js", "React.js", "TypeScript", "Tailwind CSS"]
+        "technologies": [
+          "Next.js",
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
       },
       {
         "company": "PT Unotek Dimensi Mandiri",
@@ -79,7 +84,12 @@
           "Mengimplementasikan pemindaian Barcode/QR dan integrasi cetak termal (Bluetooth/Wi-Fi) dengan perintah ESC/POS dan ZPL/CPCL untuk label pengemasan.",
           "Meningkatkan performa aplikasi pada perangkat spesifikasi rendah menggunakan FlatList virtualization dan memoization, serta mengintegrasikan REST API."
         ],
-        "technologies": ["React Native", "Expo", "Zustand", "REST API"]
+        "technologies": [
+          "React Native",
+          "Expo",
+          "Zustand",
+          "REST API"
+        ]
       },
       {
         "company": "Dian Cahaya Travel",
@@ -90,7 +100,10 @@
           "Membuat website travel yang responsif dengan fitur pemesanan menggunakan React, Tailwind CSS, dan API pihak ketiga.",
           "Mengoptimalkan kecepatan pemuatan halaman dan kinerja SEO untuk meningkatkan visibilitas mesin pencari."
         ],
-        "technologies": ["React.js", "Tailwind CSS"]
+        "technologies": [
+          "React.js",
+          "Tailwind CSS"
+        ]
       }
     ]
   },
@@ -103,6 +116,7 @@
     "showLess": "Tampilkan lebih sedikit",
     "challengeImpactLabel": "Tantangan Teknis & Dampak",
     "architectureLabel": "Arsitektur",
+    "demoAccountLabel": "Akun Demo",
     "projects": [
       {
         "name": "SnapBill (SaaS Invoicing & Billing Automation)",
@@ -116,7 +130,7 @@
           "MinIO Storage"
         ],
         "impact": "Otomasi siklus invoice end-to-end dengan rekonsiliasi pembayaran Midtrans real-time, arsip PDF MinIO, dan scheduled cron reminder.",
-        "displayUrl": "snapbill.kevinsultana.online",
+        "displayUrl": "snapbill.kevinsultana.my.id",
         "isMobile": false,
         "technologies": [
           "Next.js",
@@ -127,9 +141,9 @@
           "MinIO"
         ],
         "image": "/images/snapbill.png",
-        "link": "https://snapbill.kevinsultana.online",
-        "liveDemoUrl": "https://snapbill.kevinsultana.online",
-        "githubUrl": "https://github.com/kevinsultana/snapbill",
+        "link": "https://snapbill.kevinsultana.my.id",
+        "liveDemoUrl": "https://snapbill.kevinsultana.my.id",
+        "githubUrl": "https://github.com/kevinsultana/snap-bill",
         "tags": [
           "Next.js",
           "Express.js",
@@ -197,7 +211,13 @@
         "link": null,
         "liveDemoUrl": null,
         "githubUrl": null,
-        "tags": ["React Native", "Mobile App", "Android", "iOS", "Frontend"]
+        "tags": [
+          "React Native",
+          "Mobile App",
+          "Android",
+          "iOS",
+          "Frontend"
+        ]
       },
       {
         "name": "MBG SPPG",
@@ -210,12 +230,21 @@
           "PostgreSQL"
         ],
         "impact": "Sentralisasi operasional terpadu: absensi, penggajian, stok gudang, dan pengiriman makanan secara real-time.",
-        "displayUrl": "mbgsppg.kevinsultana.online",
+        "displayUrl": "mbgsppg.kevinsultana.my.id",
         "isMobile": false,
-        "technologies": ["Next.js", "React", "Node.js", "Prisma"],
+        "technologies": [
+          "Next.js",
+          "React",
+          "Node.js",
+          "Prisma"
+        ],
         "image": "/images/mbgsppg.png",
-        "link": "https://mbgsppg.kevinsultana.online/",
-        "liveDemoUrl": "https://mbgsppg.kevinsultana.online/",
+        "link": "https://mbgsppg.kevinsultana.my.id/",
+        "liveDemoUrl": "https://mbgsppg.kevinsultana.my.id/",
+        "demoCredentials": {
+          "email": "admin@sppgtest.com",
+          "password": "admin12345"
+        },
         "githubUrl": null,
         "tags": [
           "Next.js",
@@ -264,31 +293,64 @@
         "name": "Superlife Bio Indonesia",
         "category": "Company Profile & Landing Page",
         "description": "Company profile dan landing page modern yang dibangun dengan React dan Vite, dirancang untuk menampilkan produk, sejarah perusahaan, pencapaian, dan jangkauan global secara jelas.",
-        "architecture": ["React", "Vite", "Tailwind CSS", "Asset Pipeline"],
+        "architecture": [
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Asset Pipeline"
+        ],
         "impact": "Pemuatan awal cepat di bawah 1 detik dengan optimasi aset Vite dan tata letak katalog responsif.",
         "displayUrl": "superlifebioindonesia.com",
         "isMobile": false,
-        "technologies": ["React", "Vite", "JavaScript", "CSS"],
+        "technologies": [
+          "React",
+          "Vite",
+          "JavaScript",
+          "CSS"
+        ],
         "image": "/images/superlife.png",
         "link": "https://superlifebioindonesia.com/",
         "liveDemoUrl": "https://superlifebioindonesia.com/",
         "githubUrl": "https://github.com/kevinsultana/superlifebio-indonesia",
-        "tags": ["React", "Vite", "Company Profile", "Landing Page", "Frontend"]
+        "tags": [
+          "React",
+          "Vite",
+          "Company Profile",
+          "Landing Page",
+          "Frontend"
+        ]
       },
       {
         "name": "Point Juaro (E-commerce)",
         "category": "Proyek Akhir Bootcamp",
         "description": "Proyek akhir yang dibangun dengan Next.js, berfokus pada struktur frontend modern dan kualitas kode melalui konfigurasi PostCSS dan ESLint.",
-        "architecture": ["Next.js", "React", "PostCSS", "ESLint Quality Gate"],
+        "architecture": [
+          "Next.js",
+          "React",
+          "PostCSS",
+          "ESLint Quality Gate"
+        ],
         "impact": "Struktur frontend modular berstandar industri dengan pengujian lintas komponen dan linting ketat.",
         "displayUrl": "final-project-hactiv8.vercel.app",
         "isMobile": false,
-        "technologies": ["Next.js", "React", "JavaScript", "PostCSS", "ESLint"],
+        "technologies": [
+          "Next.js",
+          "React",
+          "JavaScript",
+          "PostCSS",
+          "ESLint"
+        ],
         "image": "/images/pointjuaro.png",
         "link": "https://final-project-hactiv8.vercel.app/",
         "liveDemoUrl": "https://final-project-hactiv8.vercel.app/",
         "githubUrl": "https://github.com/kevinsultana/final-project-hactiv8",
-        "tags": ["Next.js", "React", "Hacktiv8", "Final Project", "Frontend"]
+        "tags": [
+          "Next.js",
+          "React",
+          "Hacktiv8",
+          "Final Project",
+          "Frontend"
+        ]
       }
     ]
   },

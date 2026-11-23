@@ -67,7 +67,12 @@
           "Developed responsive dashboards (SLA compliance, ticket backlog) and implemented robust Role-Based Access Control (RBAC) with secure data isolation.",
           "Improved performance and UX with reusable UI components, input debouncing, and pagination/virtualization."
         ],
-        "technologies": ["Next.js", "React.js", "TypeScript", "Tailwind CSS"]
+        "technologies": [
+          "Next.js",
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS"
+        ]
       },
       {
         "company": "PT Unotek Dimensi Mandiri",
@@ -79,7 +84,12 @@
           "Implemented Barcode/QR scanning and integrated thermal printing (Bluetooth/Wi-Fi) using ESC/POS and ZPL/CPCL commands for packing labels.",
           "Optimized UX and performance on low-end devices using FlatList virtualization and memoization, alongside REST API integrations."
         ],
-        "technologies": ["React Native", "Expo", "Zustand", "REST API"]
+        "technologies": [
+          "React Native",
+          "Expo",
+          "Zustand",
+          "REST API"
+        ]
       },
       {
         "company": "Dian Cahaya Travel",
@@ -90,7 +100,10 @@
           "Created responsive travel websites with booking features using React, Tailwind CSS, and third-party APIs.",
           "Optimized page loading speed and SEO performance for better visibility."
         ],
-        "technologies": ["React.js", "Tailwind CSS"]
+        "technologies": [
+          "React.js",
+          "Tailwind CSS"
+        ]
       }
     ]
   },
@@ -103,6 +116,7 @@
     "showLess": "Show less",
     "challengeImpactLabel": "Technical Challenge & Impact",
     "architectureLabel": "Architecture",
+    "demoAccountLabel": "Demo Account",
     "projects": [
       {
         "name": "SnapBill (SaaS Invoicing & Billing Automation)",
@@ -116,7 +130,7 @@
           "MinIO Storage"
         ],
         "impact": "End-to-end invoice lifecycle automation with real-time Midtrans payment reconciliation, MinIO PDF archiving, and scheduled cron alerts.",
-        "displayUrl": "snapbill.kevinsultana.online",
+        "displayUrl": "snapbill.kevinsultana.my.id",
         "isMobile": false,
         "technologies": [
           "Next.js",
@@ -127,9 +141,9 @@
           "MinIO"
         ],
         "image": "/images/snapbill.png",
-        "link": "https://snapbill.kevinsultana.online",
-        "liveDemoUrl": "https://snapbill.kevinsultana.online",
-        "githubUrl": "https://github.com/kevinsultana/snapbill",
+        "link": "https://snapbill.kevinsultana.my.id",
+        "liveDemoUrl": "https://snapbill.kevinsultana.my.id",
+        "githubUrl": "https://github.com/kevinsultana/snap-bill",
         "tags": [
           "Next.js",
           "Express.js",
@@ -197,7 +211,13 @@
         "link": null,
         "liveDemoUrl": null,
         "githubUrl": null,
-        "tags": ["React Native", "Mobile App", "Android", "iOS", "Frontend"]
+        "tags": [
+          "React Native",
+          "Mobile App",
+          "Android",
+          "iOS",
+          "Frontend"
+        ]
       },
       {
         "name": "MBG SPPG",
@@ -210,12 +230,21 @@
           "PostgreSQL"
         ],
         "impact": "Centralized end-to-end operations: inventory tracking, attendance, payroll, and meal dispatch.",
-        "displayUrl": "mbgsppg.kevinsultana.online",
+        "displayUrl": "mbgsppg.kevinsultana.my.id",
         "isMobile": false,
-        "technologies": ["Next.js", "React", "Node.js", "Prisma"],
+        "technologies": [
+          "Next.js",
+          "React",
+          "Node.js",
+          "Prisma"
+        ],
         "image": "/images/mbgsppg.png",
-        "link": "https://mbgsppg.kevinsultana.online/",
-        "liveDemoUrl": "https://mbgsppg.kevinsultana.online/",
+        "link": "https://mbgsppg.kevinsultana.my.id/",
+        "liveDemoUrl": "https://mbgsppg.kevinsultana.my.id/",
+        "demoCredentials": {
+          "email": "admin@sppgtest.com",
+          "password": "admin12345"
+        },
         "githubUrl": null,
         "tags": [
           "Next.js",
@@ -264,31 +293,64 @@
         "name": "Superlife Bio Indonesia",
         "category": "Company Profile & Landing Page",
         "description": "A modern company profile and landing page built with React and Vite, designed to present products, company history, achievements, and global presence with clarity.",
-        "architecture": ["React", "Vite", "Tailwind CSS", "Asset Pipeline"],
+        "architecture": [
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "Asset Pipeline"
+        ],
         "impact": "Sub-second initial page load powered by Vite bundling and responsive multi-viewport showcase.",
         "displayUrl": "superlifebioindonesia.com",
         "isMobile": false,
-        "technologies": ["React", "Vite", "JavaScript", "CSS"],
+        "technologies": [
+          "React",
+          "Vite",
+          "JavaScript",
+          "CSS"
+        ],
         "image": "/images/superlife.png",
         "link": "https://superlifebioindonesia.com/",
         "liveDemoUrl": "https://superlifebioindonesia.com/",
         "githubUrl": "https://github.com/kevinsultana/superlifebio-indonesia",
-        "tags": ["React", "Vite", "Company Profile", "Landing Page", "Frontend"]
+        "tags": [
+          "React",
+          "Vite",
+          "Company Profile",
+          "Landing Page",
+          "Frontend"
+        ]
       },
       {
         "name": "Point Juaro (E-commerce)",
         "category": "Bootcamp Final Project",
         "description": "A final project built with Next.js, focused on modern frontend structure and code quality through PostCSS and ESLint configurations.",
-        "architecture": ["Next.js", "React", "PostCSS", "ESLint Quality Gate"],
+        "architecture": [
+          "Next.js",
+          "React",
+          "PostCSS",
+          "ESLint Quality Gate"
+        ],
         "impact": "Modular frontend architecture built to industry standards with cross-component testing and strict linting.",
         "displayUrl": "final-project-hactiv8.vercel.app",
         "isMobile": false,
-        "technologies": ["Next.js", "React", "JavaScript", "PostCSS", "ESLint"],
+        "technologies": [
+          "Next.js",
+          "React",
+          "JavaScript",
+          "PostCSS",
+          "ESLint"
+        ],
         "image": "/images/pointjuaro.png",
         "link": "https://final-project-hactiv8.vercel.app/",
         "liveDemoUrl": "https://final-project-hactiv8.vercel.app/",
         "githubUrl": "https://github.com/kevinsultana/final-project-hactiv8",
-        "tags": ["Next.js", "React", "Hacktiv8", "Final Project", "Frontend"]
+        "tags": [
+          "Next.js",
+          "React",
+          "Hacktiv8",
+          "Final Project",
+          "Frontend"
+        ]
       }
     ]
   },

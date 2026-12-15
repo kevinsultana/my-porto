@@ -1,20 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { X } from "lucide-react";
+import SectionHeading from "./section-heading";
 
-// Data sertifikat: disesuaikan dengan file di `public/certificate/`
 const certificates = [
-  { id: 7, alt: "Hactiv8", img: "/certificate/Hacktiv8.png" },
+  { id: 7, alt: "Hacktiv8", img: "/certificate/Hacktiv8.png" },
   { id: 6, alt: "Udemy React Native", img: "/certificate/UdemyRN.png" },
-  { id: 5, alt: "Hour Of Code", img: "/certificate/HourOfCode.png" },
+  { id: 5, alt: "Hour of Code", img: "/certificate/HourOfCode.png" },
   { id: 1, alt: "HackerRank CSS", img: "/certificate/hackerRankCSS.png" },
-  // {
-  //   id: 2,
-  //   alt: "HackerRank Front-End (FER)",
-  //   img: "/certificate/hackerRankFER.png",
-  // },
   {
     id: 3,
     alt: "HackerRank Problem Solving",
@@ -23,114 +18,105 @@ const certificates = [
   { id: 4, alt: "HackerRank React", img: "/certificate/HackerRankReact.png" },
 ];
 
-export default function Certificates({ dict }) {
+export default function CertificatesSection({ dict, label }) {
   const [selected, setSelected] = useState(null);
-
-  const closeModal = () => setSelected(null);
-
-  useEffect(() => {
-    function onKey(e) {
-      if (e.key === "Escape") closeModal();
-    }
-
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
+  const closeLabel = dict?.closeLabel || "Close";
 
   useEffect(() => {
-    // prevent body scroll when modal open
-    const prev = document.body.style.overflow;
-    if (selected) document.body.style.overflow = "hidden";
+    if (!selected) return;
+
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     return () => {
-      document.body.style.overflow = prev || "";
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [selected]);
 
   return (
-    <section id="projects" className="scroll-mt-14 py-8 md:py-12 relative">
-      <div className="max-w-6xl mx-auto px-6 relative z-10">
-        {/* Badge Judul */}
-        <div className="text-center mb-12 md:mb-16">
-          <h3 className="text-4xl md:text-5xl font-black tracking-tight text-brand-text">
-            {dict?.title || "Sertifikat"}{" "}
-            <span className="text-brand-mint">
-              {dict?.accent || "Keahlian"}
-            </span>
-            .
-          </h3>
-        </div>
+    <section
+      id="certificates"
+      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+      aria-label={label}
+    >
+      <SectionHeading title={label} />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 group">
-          {certificates.map((cert, index) => (
-            <motion.div
-              key={cert.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
+      {dict?.subtitle ? (
+        <p className="mb-8 max-w-xl leading-relaxed">{dict.subtitle}</p>
+      ) : null}
+
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {certificates.map((cert) => (
+          <li key={cert.id}>
+            <button
+              type="button"
+              onClick={() => setSelected(cert)}
+              aria-label={`${cert.alt} — ${label}`}
+              className="group block w-full text-left"
             >
-              <button
-                type="button"
-                onClick={() => setSelected(cert)}
-                className="relative w-full aspect-4/3 rounded-xl overflow-hidden bg-brand-text/5 border border-brand-text/10 cursor-pointer transition-all duration-500 ease-out hover:scale-105 hover:z-10 hover:shadow-2xl hover:shadow-brand-mint/20 group-hover:opacity-50 hover:opacity-100! transform-gpu block"
-              >
+              <span className="relative block aspect-4/3 w-full overflow-hidden rounded-md border-2 border-heading/10 bg-card transition-colors duration-300 group-hover:border-heading/30">
                 <Image
                   src={cert.img}
                   alt={cert.alt}
-                  width={1200}
-                  height={900}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                  fill
+                  sizes="(max-width: 640px) 92vw, 300px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                 />
+              </span>
+              <span className="mt-2 block text-xs font-medium text-muted transition-colors group-hover:text-heading">
+                {cert.alt}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
-                <div className="absolute inset-0 bg-brand-text/10 mix-blend-overlay transition-opacity duration-300 hover:opacity-0" />
-              </button>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-      {/* Modal preview */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            key="cert-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-6"
-          >
-            <div
-              className="absolute inset-0 bg-black/60"
-              onClick={closeModal}
-              aria-hidden="true"
-            />
+      {selected ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.alt}
+        >
+          <button
+            type="button"
+            tabIndex={-1}
+            aria-label={closeLabel}
+            onClick={() => setSelected(null)}
+            className="absolute inset-0 h-full w-full cursor-default bg-page/90 backdrop-blur-sm"
+          />
 
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              transition={{ duration: 0.18 }}
-              className="relative max-w-[90vw] max-h-[90vh] w-full"
-              role="dialog"
-              aria-modal="true"
+          <div className="relative z-10 max-w-full">
+            <button
+              type="button"
+              autoFocus
+              onClick={() => setSelected(null)}
+              aria-label={closeLabel}
+              className="absolute -right-3 -top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-page text-body shadow-lg transition-colors hover:border-accent hover:text-accent"
             >
-              <button
-                onClick={closeModal}
-                className="absolute right-2 top-2 z-50 rounded-full bg-black/40 hover:bg-black/60 text-white p-2"
-                aria-label="Tutup preview"
-              >
-                ✕
-              </button>
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
 
-              <img
-                src={selected.img}
-                alt={selected.alt}
-                className="w-full h-auto max-h-[90vh] object-contain rounded"
-              />
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <Image
+              src={selected.img}
+              alt={selected.alt}
+              width={1200}
+              height={900}
+              sizes="90vw"
+              className="h-auto max-h-[80vh] w-auto max-w-full rounded-md border border-line/70 object-contain shadow-2xl"
+            />
+            <p className="mt-3 text-center text-sm text-muted">
+              {selected.alt}
+            </p>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

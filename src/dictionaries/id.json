@@ -40,15 +40,31 @@
     "name": "Kevin Sultana Herman",
     "role": "Senior Software Engineer & Full-stack Developer",
     "bio": "Saya membangun produk web end-to-end dengan fokus pada performa, arsitektur yang bersih, dan pengalaman pengguna yang jelas. Pengalaman saya mencakup Reachable Goods untuk e-commerce dengan integrasi Midtrans, Yayasan Program Nutrisi untuk sistem manajemen operasional, serta proyek freelance untuk CRM travel dan website konstruksi di Amerika Serikat.",
+    "current": "Saat ini saya bekerja sebagai Software Engineer di PT Unotek Dimensi Mandiri, membangun platform IT Service Management dan infrastruktur self-hosted dengan fokus pada performa serta arsitektur yang bersih.",
     "downloadCv": "Unduh CV"
   },
   "skills": {
     "title": "Tech",
     "accent": "Stack",
-    "subtitle": "Next.js, React, Express.js, Tailwind CSS, Linux, Proxmox, DevOps, dan self-hosting"
+    "subtitle": "Alat dan teknologi yang saya gunakan sehari-hari untuk merancang, membangun, dan merilis produk full-stack beserta infrastruktur di belakangnya.",
+    "groups": [
+      {
+        "title": "Frontend",
+        "items": ["Next.js", "React", "React Native", "Expo", "Flutter", "TypeScript", "Tailwind CSS", "Vite", "HTML5"]
+      },
+      {
+        "title": "Backend & Data",
+        "items": ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "Firebase", "Prisma", "Swagger API", "REST API"]
+      },
+      {
+        "title": "DevOps & Infrastruktur",
+        "items": ["Linux", "Docker", "Nginx", "Cloudflare", "Proxmox / Homelab", "n8n Automation", "Ollama / AI", "GitHub"]
+      }
+    ]
   },
   "certificates": {
     "title": "Sertifikat",
+    "closeLabel": "Tutup",
     "accent": "Keahlian",
     "subtitle": "Kumpulan sertifikat yang mendukung praktik pengembangan web, UI/UX, dan frontend modern"
   },
@@ -56,6 +72,7 @@
     "title": "Pengalaman",
     "accent": "Kerja",
     "technologiesLabel": "Teknologi yang digunakan:",
+    "resumeLabel": "Lihat CV Lengkap",
     "list": [
       {
         "company": "PT Unotek Dimensi Mandiri",
@@ -117,6 +134,15 @@
     "challengeImpactLabel": "Tantangan Teknis & Dampak",
     "architectureLabel": "Arsitektur",
     "demoAccountLabel": "Akun Demo",
+    "otherTitle": "Proyek Lainnya",
+    "detailsLabel": "Lihat Detail",
+    "liveLabel": "Live Demo",
+    "codeLabel": "Kode Sumber",
+    "closeLabel": "Tutup",
+    "copyLabel": "Salin",
+    "copiedLabel": "Tersalin",
+    "credentialEmailLabel": "Username / Email",
+    "credentialPasswordLabel": "Password",
     "projects": [
       {
         "name": "SnapBill (SaaS Invoicing & Billing Automation)",
@@ -354,7 +380,13 @@
       }
     ]
   },
+  "footer": {
+    "note": "Dirancang dan dibangun oleh Kevin Sultana Herman. Dibangun dengan Next.js dan Tailwind CSS. Seluruh teks menggunakan huruf Inter."
+  },
   "contact": {
+    "eyebrow": "Langkah Selanjutnya",
+    "heading": "Mari Terhubung",
+    "cta": "Sapa Saya",
     "title": "Mari Berdiskusi",
     "accent": "Bersama",
     "subtitle": "Tertarik untuk berkolaborasi atau ingin berdiskusi tentang pengembangan web, sistem manajemen, atau infrastruktur server? Silakan hubungi saya.",
@@ -364,6 +396,7 @@
     "emailPlaceholder": "Masukkan email Anda",
     "message": "Pesan",
     "messagePlaceholder": "Tuliskan pesan Anda di sini...",
+    "loading": "Mengirim...",
     "send": "Kirim Pesan",
     "successTitle": "Pesan Terkirim!",
     "successMessage": "Terima kasih telah menghubungi. Saya akan segera membalas pesan Anda.",

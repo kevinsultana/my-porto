@@ -40,15 +40,31 @@
     "name": "Kevin Sultana Herman",
     "role": "Software Engineer & Full-stack Developer",
     "bio": "I build end-to-end web products with a focus on performance, clean architecture, and clear user experience. My experience includes Reachable Goods for e-commerce with Midtrans integration, the Nutritional Program Foundation for operational management systems, and freelance work for a travel CRM and a US construction company website.",
+    "current": "Currently, I am a Software Engineer at PT Unotek Dimensi Mandiri, building IT service management tools and self-hosted infrastructure with a focus on performance and clean architecture.",
     "downloadCv": "Download CV"
   },
   "skills": {
     "title": "Tech",
     "accent": "Stack",
-    "subtitle": "Next.js, React, Express.js, Tailwind CSS, Linux, Proxmox, DevOps, and self-hosting"
+    "subtitle": "Tools and technologies I use every day to design, build, and ship full-stack products and the infrastructure behind them.",
+    "groups": [
+      {
+        "title": "Frontend",
+        "items": ["Next.js", "React", "React Native", "Expo", "Flutter", "TypeScript", "Tailwind CSS", "Vite", "HTML5"]
+      },
+      {
+        "title": "Backend & Data",
+        "items": ["Node.js", "Express.js", "PostgreSQL", "MongoDB", "Firebase", "Prisma", "Swagger API", "REST API"]
+      },
+      {
+        "title": "DevOps & Infrastructure",
+        "items": ["Linux", "Docker", "Nginx", "Cloudflare", "Proxmox / Homelab", "n8n Automation", "Ollama / AI", "GitHub"]
+      }
+    ]
   },
   "certificates": {
     "title": "Certificates",
+    "closeLabel": "Close",
     "accent": "Skills",
     "subtitle": "A collection of certificates supporting web development, UI/UX, and modern frontend practice"
   },
@@ -56,6 +72,7 @@
     "title": "Work",
     "accent": "Experience",
     "technologiesLabel": "Technologies used:",
+    "resumeLabel": "View Full Résumé",
     "list": [
       {
         "company": "PT Unotek Dimensi Mandiri",
@@ -117,6 +134,15 @@
     "challengeImpactLabel": "Technical Challenge & Impact",
     "architectureLabel": "Architecture",
     "demoAccountLabel": "Demo Account",
+    "otherTitle": "Other Projects",
+    "detailsLabel": "View Details",
+    "liveLabel": "Live Demo",
+    "codeLabel": "Source Code",
+    "closeLabel": "Close",
+    "copyLabel": "Copy",
+    "copiedLabel": "Copied",
+    "credentialEmailLabel": "Username / Email",
+    "credentialPasswordLabel": "Password",
     "projects": [
       {
         "name": "SnapBill (SaaS Invoicing & Billing Automation)",
@@ -354,7 +380,13 @@
       }
     ]
   },
+  "footer": {
+    "note": "Designed and built by Kevin Sultana Herman. Built with Next.js and Tailwind CSS. All text is set in the Inter typeface."
+  },
   "contact": {
+    "eyebrow": "What's next?",
+    "heading": "Get in touch",
+    "cta": "Say hello",
     "title": "Let’s Talk",
     "accent": "Together",
     "subtitle": "Interested in collaborating or discussing web development, management systems, or server infrastructure? Feel free to reach out.",
@@ -364,6 +396,7 @@
     "emailPlaceholder": "Enter your email",
     "message": "Message",
     "messagePlaceholder": "Write your message here...",
+    "loading": "Sending...",
     "send": "Send Message",
     "successTitle": "Message Sent!",
     "successMessage": "Thank you for reaching out. I will get back to you soon.",

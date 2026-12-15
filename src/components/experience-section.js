@@ -1,141 +1,97 @@
-"use client";
+import { ArrowUpRight } from "lucide-react";
+import SectionHeading from "./section-heading";
 
-import { motion } from "framer-motion";
-import { Calendar, MapPin, Code2, Building2 } from "lucide-react";
-
-// Data default pengalaman kerja yang diinjeksi ke dalam komponen
-const defaultExperiences = [
-  {
-    company: "Reachable Goods",
-    role: "Founder & Full-stack Developer",
-    period: "2025 - Sekarang",
-    location: "Cibubur, Indonesia",
-    description: [
-      "Membangun platform e-commerce dari nol dengan fitur manajemen inventaris dan perhitungan pengiriman flat-rate.",
-      "Melakukan integrasi payment gateway menggunakan Midtrans untuk transaksi yang aman dan terotomatisasi.",
-      "Mengelola infrastruktur deployment dan manajemen server secara mandiri.",
-    ],
-    technologies: ["Next.js", "Express.js", "Midtrans", "Linux"],
-  },
-  {
-    company: "Yayasan Program Nutrisi (Nutritional Program Foundation)",
-    role: "Senior Software Developer",
-    period: "2026 - Sekarang",
-    location: "Payakumbuh, Indonesia",
-    description: [
-      "Merancang dan mengembangkan aplikasi manajemen terpadu untuk operasional yayasan.",
-      "Membangun fitur pelacakan pengiriman makanan sekolah (school meal deliveries) secara real-time.",
-      "Mengimplementasikan sistem absensi dan pelacakan kehadiran staf yang akurat.",
-    ],
-    technologies: ["Next.js", "React", "Node.js", "PostgreSQL"],
-  },
-  {
-    company: "Freelance (US Construction & Travel Agency)",
-    role: "Full-stack Developer",
-    period: "2025 - 2026",
-    location: "Remote",
-    description: [
-      "Mengembangkan aplikasi web CRM kustom untuk klien industri travel, dilengkapi dengan dashboard khusus untuk hak akses Agent dan Admin.",
-      "Merancang dan membangun live demo interaktif serta website portofolio berkinerja tinggi untuk perusahaan konstruksi berbasis di Amerika Serikat.",
-    ],
-    technologies: ["Next.js", "Supabase", "Tailwind CSS", "React"],
-  },
-];
-
-export default function Experience({ dict }) {
-  // Fallback variabel jika file dict bahasa belum di-load
-  const title = dict?.title || "Pengalaman";
-  const accent = dict?.accent || "Kerja";
+export default function ExperienceSection({ dict, label }) {
+  const experienceList = dict?.list || [];
   const technologiesLabel =
-    dict?.technologiesLabel || "Teknologi yang digunakan:";
-  const experienceList = dict?.list || defaultExperiences;
+    dict?.technologiesLabel || "Technologies used";
 
   return (
-    <section id="experience" className="scroll-mt-14 py-8 md:py-12 relative">
-      <div className="max-w-5xl mx-auto px-6 relative z-10">
-        {/* Badge Judul */}
-        <div className="text-center mb-16">
-          <h3 className="text-4xl md:text-5xl font-black tracking-tight text-brand-text">
-            {title} <span className="text-brand-purple">{accent}</span>.
-          </h3>
-        </div>
+    <section
+      id="experience"
+      className="mb-16 scroll-mt-16 md:mb-24 lg:mb-36 lg:scroll-mt-24"
+      aria-label={label}
+    >
+      <SectionHeading title={label} />
 
-        {/* List Experience Cards */}
-        <div className="flex flex-col gap-10">
+      <div>
+        <ol className="group/list">
           {experienceList.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: index * 0.1 }}
-            >
-              <div className="bg-surface border border-surface-border rounded-4xl p-6 md:p-10 shadow-sm hover:shadow-xl hover:border-brand-purple/20 transition-all duration-300 group overflow-hidden relative transform-gpu">
-                <div className="absolute inset-0 bg-linear-to-br from-brand-purple/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            <li key={`${item.company}-${item.role}-${index}`} className="mb-12">
+              <div className="group relative grid pb-1 transition-all sm:grid-cols-8 sm:gap-8 md:gap-4 lg:group-hover/list:opacity-50 lg:hover:opacity-100!">
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-x-4 -inset-y-4 z-0 hidden rounded-md transition motion-reduce:transition-none lg:-inset-x-6 lg:block lg:group-hover:bg-card-hover lg:group-hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:group-hover:drop-shadow-lg"
+                />
 
-                {/* --- HEADER KARTU --- */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 relative z-10">
-                  <div className="flex items-center gap-5">
-                    <div className="w-14 h-14 md:w-16 md:h-16 rounded-2xl bg-brand-text/5 flex items-center justify-center shrink-0 border border-brand-text/10 group-hover:scale-105 group-hover:bg-brand-purple/10 group-hover:border-brand-purple/20 transition-all duration-300 transform-gpu">
-                      <Building2 className="w-7 h-7 text-brand-text/50 group-hover:text-brand-purple transition-colors" />
-                    </div>
-                    <div>
-                      <h4 className="text-xl md:text-2xl font-black text-brand-text leading-tight mb-1">
-                        {item.role}
-                      </h4>
-                      <p className="text-base md:text-lg font-bold text-brand-purple">
-                        {item.company}
-                      </p>
-                    </div>
-                  </div>
+                <header className="z-10 mb-2 mt-1 text-xs font-semibold uppercase tracking-wide text-muted sm:col-span-2">
+                  {item.period}
+                  {item.location ? (
+                    <p className="mt-1 font-normal normal-case tracking-normal">
+                      {item.location}
+                    </p>
+                  ) : null}
+                </header>
 
-                  <div className="flex flex-col gap-2 text-sm md:text-base font-bold text-brand-text/60 md:text-right bg-brand-text/5 md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none border md:border-none border-brand-text/5">
-                    <div className="flex items-center md:justify-end gap-2">
-                      <Calendar className="w-4 h-4 text-brand-text/40" />
-                      <span>{item.period}</span>
-                    </div>
-                    <div className="flex items-center md:justify-end gap-2">
-                      <MapPin className="w-4 h-4 text-brand-text/40" />
-                      <span>{item.location}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* --- BODY KARTU --- */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 gap-x-12 mb-8 relative z-10">
-                  {item.description.map((desc, i) => (
-                    <div key={i} className="flex items-start gap-3">
-                      <div className="w-2 h-2 rounded-full bg-brand-blue mt-2 shrink-0 group-hover:bg-brand-purple transition-colors duration-300" />
-                      <p className="text-brand-text/70 font-medium leading-relaxed">
-                        {desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                {/* --- FOOTER KARTU --- */}
-                <div className="border-t border-brand-text/5 pt-6 relative z-10">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Code2 className="w-5 h-5 text-brand-text/40" />
-                    <span className="text-sm font-black tracking-wide text-brand-text/60 uppercase">
-                      {technologiesLabel}
-                    </span>
-                  </div>
-                  <div className="flex flex-wrap gap-2 md:gap-3">
-                    {item.technologies.map((tech, i) => (
-                      <span
-                        key={i}
-                        className="px-4 py-1.5 bg-brand-text/5 text-brand-text/80 text-sm font-bold rounded-full border border-brand-text/5 group-hover:border-brand-purple/10 group-hover:bg-brand-purple/5 transition-colors duration-300"
-                      >
-                        {tech}
+                <div className="z-10 sm:col-span-6">
+                  <h3 className="font-medium leading-snug text-heading">
+                    <span className="inline-flex flex-wrap items-baseline text-base font-medium leading-tight">
+                      {item.role}
+                      <span className="ml-1.5 text-body">
+                        · {item.company}
                       </span>
-                    ))}
-                  </div>
+                    </span>
+                  </h3>
+
+                  {item.description?.length > 0 ? (
+                    <ul className="mt-2 space-y-2 text-sm leading-normal">
+                      {item.description.map((line, lineIndex) => (
+                        <li key={lineIndex} className="flex gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                          />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+
+                  {item.technologies?.length > 0 ? (
+                    <ul
+                      className="mt-3 flex flex-wrap gap-1.5"
+                      aria-label={technologiesLabel}
+                    >
+                      {item.technologies.map((tech) => (
+                        <li
+                          key={tech}
+                          className="flex items-center rounded-full bg-chip px-3 py-1 text-xs font-medium leading-5 text-chip-text"
+                        >
+                          {tech}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
               </div>
-            </motion.div>
+            </li>
           ))}
-        </div>
+        </ol>
+
+        <a
+          href="/CV_Kevin_Sultana_Herman.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="group/link inline-flex items-baseline text-base font-medium leading-tight text-heading transition-colors hover:text-accent"
+        >
+          <span className="link-underline pb-px">
+            {dict?.resumeLabel || "View Full Résumé"}
+          </span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="ml-1 inline-block h-4 w-4 shrink-0 translate-y-px transition-transform group-hover/link:-translate-y-1 group-hover/link:translate-x-1 motion-reduce:transition-none"
+          />
+        </a>
       </div>
     </section>
   );

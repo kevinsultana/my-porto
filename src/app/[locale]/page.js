@@ -1,14 +1,13 @@
 import { notFound } from "next/navigation";
-import HeroSection from "@/components/hero-section";
-import Navbar from "@/components/navbar";
+import Sidebar from "@/components/sidebar";
+import Spotlight from "@/components/spotlight";
 import AboutSection from "@/components/about-section";
+import ExperienceSection from "@/components/experience-section";
+import ProjectsSection from "@/components/projects-section";
 import SkillsSection from "@/components/skills-section";
 import CertificatesSection from "@/components/certificates-section";
-import Experience from "@/components/experience-section";
-import ProjectsSection from "@/components/projects-section";
 import ContactSection from "@/components/contact-section";
 import { getDictionary } from "@/lib/dictionary";
-import MouseGlow from "@/components/mouse-glow";
 
 const locales = ["id", "en"];
 
@@ -17,6 +16,7 @@ const socialLinks = {
   whatsapp: "https://wa.me/6285718159757",
   linkedin: "https://www.linkedin.com/in/kevinsultanaherman/",
   github: "https://github.com/kevinsultana",
+  instagram: "https://www.instagram.com/kevinsultana",
 };
 
 export function generateStaticParams() {
@@ -33,21 +33,45 @@ export default async function Home({ params }) {
   const dict = await getDictionary(locale);
 
   return (
-    <main className="portfolio-shell relative isolate overflow-hidden bg-background text-foreground selection:bg-brand-pink selection:text-white">
-      <MouseGlow />
-      <Navbar locale={locale} dict={dict.navbar} />
-      <div className="pointer-events-none absolute inset-0 -z-20 subtle-grid" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top,rgba(59,130,246,0.12),transparent_32%),radial-gradient(circle_at_85%_18%,rgba(245,158,11,0.08),transparent_26%),radial-gradient(circle_at_bottom_left,rgba(15,23,42,0.06),transparent_28%)]" />
+    <div className="group/spotlight relative mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-16 lg:py-0">
+      <a
+        href="#content"
+        className="absolute left-0 top-0 z-50 block -translate-x-full rounded bg-accent px-4 py-3 text-sm font-bold uppercase tracking-widest text-on-accent focus-visible:translate-x-0"
+      >
+        {locale === "id" ? "Lewati ke konten" : "Skip to content"}
+      </a>
 
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pb-24 lg:pt-28">
-        <HeroSection dict={dict.hero} socialLinks={socialLinks} />
-        <ProjectsSection dict={dict.projects} />
-        <SkillsSection dict={dict.skills} />
-        <CertificatesSection dict={dict.certificates} />
-        <Experience dict={dict.experience} />
-        <AboutSection dict={dict.about} />
-        <ContactSection dict={dict.contact} socialLinks={socialLinks} />
+      <Spotlight />
+
+      <div className="lg:flex lg:justify-between lg:gap-4">
+        <Sidebar locale={locale} dict={dict} socialLinks={socialLinks} />
+
+        <main id="content" className="pt-16 lg:w-[52%] lg:py-24">
+          <AboutSection dict={dict.about} label={dict.navbar.about} />
+          <ExperienceSection
+            dict={dict.experience}
+            label={dict.navbar.experience}
+          />
+          <ProjectsSection
+            dict={dict.projects}
+            label={dict.navbar.projects}
+          />
+          <SkillsSection dict={dict.skills} label={dict.navbar.skills} />
+          <CertificatesSection
+            dict={dict.certificates}
+            label={dict.navbar.certificates}
+          />
+          <ContactSection
+            dict={dict.contact}
+            label={dict.navbar.contact}
+            socialLinks={socialLinks}
+          />
+
+          <footer className="max-w-md pb-16 text-sm text-muted sm:pb-0">
+            <p>{dict.footer.note}</p>
+          </footer>
+        </main>
       </div>
-    </main>
+    </div>
   );
 }

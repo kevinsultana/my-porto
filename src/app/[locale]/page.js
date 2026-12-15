@@ -33,14 +33,7 @@ export default async function Home({ params }) {
   const dict = await getDictionary(locale);
 
   return (
-    <div className="group/spotlight relative mx-auto min-h-screen max-w-screen-xl px-6 py-12 font-sans md:px-12 md:py-16 lg:py-0">
-      <a
-        href="#content"
-        className="absolute left-0 top-0 z-50 block -translate-x-full rounded bg-accent px-4 py-3 text-sm font-bold uppercase tracking-widest text-on-accent focus-visible:translate-x-0"
-      >
-        {locale === "id" ? "Lewati ke konten" : "Skip to content"}
-      </a>
-
+    <div className="group/spotlight relative mx-auto min-h-screen max-w-7xl px-6 py-12 font-sans md:px-12 md:py-16 lg:py-0">
       <Spotlight />
 
       <div className="lg:flex lg:justify-between lg:gap-4">

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import AboutCode from "./about-code";
 import ExperienceDoc from "./experience-doc";
 import ProjectsDoc from "./projects-doc";
@@ -32,7 +33,15 @@ function FileBadge({ kind }) {
 
 export default function Workspace({ dict, socialLinks }) {
   const [active, setActive] = useState("about");
+  const panelRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
   const activeIndex = TABS.findIndex((tab) => tab.id === active);
+
+  const resetScroll = () => {
+    if (panelRef.current) {
+      panelRef.current.scrollTop = 0;
+    }
+  };
 
   const handleKeyDown = (event) => {
     if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
@@ -47,8 +56,8 @@ export default function Workspace({ dict, socialLinks }) {
   };
 
   return (
-    <div className="w-full p-0 md:w-3/5">
-      <div className="flex h-[80vh] min-h-full flex-col sm:h-[85vh] md:h-[90vh]">
+    <div className="w-full p-0 md:flex md:h-full md:min-h-0 md:w-3/5 md:flex-col">
+      <div className="flex h-[80vh] flex-col sm:h-[85vh] md:h-full md:min-h-0">
         <div
           role="tablist"
           aria-label="Portfolio files"
@@ -82,43 +91,61 @@ export default function Workspace({ dict, socialLinks }) {
         </div>
 
         <div
+          ref={panelRef}
           id={`panel-${active}`}
           role="tabpanel"
           aria-labelledby={`tab-${active}`}
-          className="h-full flex-grow overflow-y-auto bg-canvas p-4 sm:p-6"
+          className="min-h-0 flex-1 overflow-y-auto bg-canvas p-4 sm:p-6"
         >
-          {active === "about" ? (
-            <AboutCode dict={dict} socialLinks={socialLinks} />
-          ) : null}
+          <AnimatePresence
+            mode="wait"
+            initial={false}
+            onExitComplete={resetScroll}
+          >
+            <motion.div
+              key={active}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 0.18,
+                ease: "easeOut",
+              }}
+            >
+              {active === "about" ? (
+                <AboutCode dict={dict} socialLinks={socialLinks} />
+              ) : null}
 
-          {active === "experience" ? (
-            <ExperienceDoc
-              dict={dict.experience}
-              heading={dict.navbar.experience}
-            />
-          ) : null}
+              {active === "experience" ? (
+                <ExperienceDoc
+                  dict={dict.experience}
+                  heading={dict.navbar.experience}
+                />
+              ) : null}
 
-          {active === "projects" ? (
-            <ProjectsDoc
-              dict={dict.projects}
-              heading={dict.navbar.projects}
-            />
-          ) : null}
+              {active === "projects" ? (
+                <ProjectsDoc
+                  dict={dict.projects}
+                  heading={dict.navbar.projects}
+                />
+              ) : null}
 
-          {active === "certificates" ? (
-            <CertificatesDoc
-              dict={dict.certificates}
-              heading={dict.navbar.certificates}
-            />
-          ) : null}
+              {active === "certificates" ? (
+                <CertificatesDoc
+                  dict={dict.certificates}
+                  heading={dict.navbar.certificates}
+                />
+              ) : null}
 
-          {active === "contact" ? (
-            <ContactDoc
-              dict={dict.contact}
-              heading={dict.navbar.contact}
-              socialLinks={socialLinks}
-            />
-          ) : null}
+              {active === "contact" ? (
+                <ContactDoc
+                  dict={dict.contact}
+                  heading={dict.navbar.contact}
+                  socialLinks={socialLinks}
+                />
+              ) : null}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>

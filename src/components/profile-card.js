@@ -49,7 +49,7 @@ export default function ProfileCard({ locale, dict, socialLinks = {} }) {
     locale === "id" ? "Ganti ke bahasa Inggris" : "Switch to Indonesian";
 
   return (
-    <aside className="flex w-full flex-col justify-between border-b border-line-strong p-6 md:w-2/5 md:border-b-0 md:border-r">
+    <aside className="flex w-full flex-col justify-between border-b border-line-strong p-6 md:w-2/5 md:overflow-y-auto md:border-b-0 md:border-r">
       <div>
         <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-left">
           <Image
@@ -59,7 +59,7 @@ export default function ProfileCard({ locale, dict, socialLinks = {} }) {
             height={96}
             priority
             sizes="96px"
-            className="h-20 w-20 flex-shrink-0 rounded-xl border-2 border-primary bg-surface object-cover md:h-24 md:w-24"
+            className="h-20 w-20 shrink-0 rounded-xl border-2 border-primary bg-surface object-cover md:h-24 md:w-24"
           />
 
           <div>
@@ -137,9 +137,8 @@ export default function ProfileCard({ locale, dict, socialLinks = {} }) {
       <div
         role="status"
         aria-live="polite"
-        className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md bg-primary px-4 py-2.5 text-xs text-black transition-opacity duration-200 ${
-          copied ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-md bg-primary px-4 py-2.5 text-xs text-black transition-opacity duration-200 ${copied ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
       >
         {profile.emailCopied || "Email copied to clipboard!"}
       </div>

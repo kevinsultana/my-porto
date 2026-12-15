@@ -27,14 +27,14 @@ export default async function Home({ params }) {
   const dict = await getDictionary(locale);
 
   return (
-    <main className="min-h-screen bg-canvas px-4 py-6 font-mono text-text-primary sm:px-6 md:py-10">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="relative mb-6 flex w-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-canvas shadow-2xl md:flex-row">
+    <main className="min-h-screen bg-canvas px-4 py-6 font-mono text-text-primary sm:px-6 md:flex md:h-dvh md:flex-col md:overflow-hidden md:py-6">
+      <div className="mx-auto flex w-full max-w-7xl flex-col md:min-h-0 md:flex-1">
+        <div className="relative mb-6 flex w-full flex-col overflow-hidden rounded-2xl border border-line-strong bg-canvas shadow-2xl md:mb-3 md:min-h-0 md:flex-1 md:flex-row">
           <ProfileCard locale={locale} dict={dict} socialLinks={socialLinks} />
           <Workspace dict={dict} socialLinks={socialLinks} />
         </div>
 
-        <p className="pb-4 text-center text-xs text-text-muted">
+        <p className="pb-4 text-center text-xs text-text-muted md:shrink-0 md:pb-0">
           {dict.footer.note}
         </p>
       </div>

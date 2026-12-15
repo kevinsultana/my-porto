@@ -1,16 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata = {
   title: {
@@ -18,7 +6,7 @@ export const metadata = {
     template: "%s | Kevin Sultana Herman",
   },
   description:
-    "Portfolio of Kevin Sultana Herman, a software Engineer, full-stack developer, and DevOps enthusiast building modern web experiences and resilient infrastructure.",
+    "Portfolio of Kevin Sultana Herman, a software engineer, full-stack developer, and DevOps enthusiast building modern web experiences and resilient infrastructure.",
   keywords: [
     "Kevin Sultana Herman",
     "Software Engineer",
@@ -51,16 +39,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      // Added transition for smooth color changes when toggling dark/light mode
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased transition-colors duration-500`}
-    >
-      <body className="min-h-full bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          {children}
-        </ThemeProvider>
+    <html lang="en" suppressHydrationWarning className="h-full scroll-smooth">
+      <body className="min-h-screen bg-canvas font-mono text-text-primary antialiased selection:bg-primary selection:text-black">
+        {children}
       </body>
     </html>
   );

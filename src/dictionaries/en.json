@@ -40,6 +40,13 @@
     "name": "Kevin Sultana Herman",
     "role": "Software Engineer & Full-stack Developer",
     "bio": "I build end-to-end web products with a focus on performance, clean architecture, and clear user experience. My experience includes Reachable Goods for e-commerce with Midtrans integration, the Nutritional Program Foundation for operational management systems, and freelance work for a travel CRM and a US construction company website.",
+    "interests": [
+      "Full-stack architecture",
+      "Self-hosting & homelab",
+      "Linux infrastructure",
+      "Automation",
+      "AI tooling"
+    ],
     "downloadCv": "Download CV"
   },
   "skills": {
@@ -50,12 +57,14 @@
   "certificates": {
     "title": "Certificates",
     "accent": "Skills",
+    "closeLabel": "Close",
     "subtitle": "A collection of certificates supporting web development, UI/UX, and modern frontend practice"
   },
   "experience": {
     "title": "Work",
     "accent": "Experience",
     "technologiesLabel": "Technologies used:",
+    "resumeLabel": "View Full Résumé",
     "list": [
       {
         "company": "PT Unotek Dimensi Mandiri",
@@ -117,6 +126,10 @@
     "challengeImpactLabel": "Technical Challenge & Impact",
     "architectureLabel": "Architecture",
     "demoAccountLabel": "Demo Account",
+    "copyLabel": "Copy",
+    "copiedLabel": "Copied",
+    "credentialEmailLabel": "Username / Email",
+    "credentialPasswordLabel": "Password",
     "projects": [
       {
         "name": "SnapBill (SaaS Invoicing & Billing Automation)",
@@ -354,6 +367,19 @@
       }
     ]
   },
+  "profile": {
+    "terminalCommand": "npx kevinsultana",
+    "terminalLines": [
+      "Initializing...",
+      "Profile loaded.",
+      "Links loaded. Standing by..."
+    ],
+    "emailCopied": "Email copied to clipboard!",
+    "copyEmailLabel": "Copy email address"
+  },
+  "footer": {
+    "note": "Built with Next.js and Tailwind CSS by Kevin Sultana Herman."
+  },
   "contact": {
     "title": "Let’s Talk",
     "accent": "Together",
@@ -364,6 +390,7 @@
     "emailPlaceholder": "Enter your email",
     "message": "Message",
     "messagePlaceholder": "Write your message here...",
+    "loading": "Sending...",
     "send": "Send Message",
     "successTitle": "Message Sent!",
     "successMessage": "Thank you for reaching out. I will get back to you soon.",

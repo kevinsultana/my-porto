@@ -40,6 +40,13 @@
     "name": "Kevin Sultana Herman",
     "role": "Senior Software Engineer & Full-stack Developer",
     "bio": "Saya membangun produk web end-to-end dengan fokus pada performa, arsitektur yang bersih, dan pengalaman pengguna yang jelas. Pengalaman saya mencakup Reachable Goods untuk e-commerce dengan integrasi Midtrans, Yayasan Program Nutrisi untuk sistem manajemen operasional, serta proyek freelance untuk CRM travel dan website konstruksi di Amerika Serikat.",
+    "interests": [
+      "Arsitektur full-stack",
+      "Self-hosting & homelab",
+      "Infrastruktur Linux",
+      "Otomasi",
+      "AI tooling"
+    ],
     "downloadCv": "Unduh CV"
   },
   "skills": {
@@ -50,12 +57,14 @@
   "certificates": {
     "title": "Sertifikat",
     "accent": "Keahlian",
+    "closeLabel": "Tutup",
     "subtitle": "Kumpulan sertifikat yang mendukung praktik pengembangan web, UI/UX, dan frontend modern"
   },
   "experience": {
     "title": "Pengalaman",
     "accent": "Kerja",
     "technologiesLabel": "Teknologi yang digunakan:",
+    "resumeLabel": "Lihat CV Lengkap",
     "list": [
       {
         "company": "PT Unotek Dimensi Mandiri",
@@ -117,6 +126,10 @@
     "challengeImpactLabel": "Tantangan Teknis & Dampak",
     "architectureLabel": "Arsitektur",
     "demoAccountLabel": "Akun Demo",
+    "copyLabel": "Salin",
+    "copiedLabel": "Tersalin",
+    "credentialEmailLabel": "Username / Email",
+    "credentialPasswordLabel": "Password",
     "projects": [
       {
         "name": "SnapBill (SaaS Invoicing & Billing Automation)",
@@ -354,6 +367,19 @@
       }
     ]
   },
+  "profile": {
+    "terminalCommand": "npx kevinsultana",
+    "terminalLines": [
+      "Menginisialisasi...",
+      "Profil dimuat.",
+      "Tautan dimuat. Siaga..."
+    ],
+    "emailCopied": "Email disalin ke clipboard!",
+    "copyEmailLabel": "Salin alamat email"
+  },
+  "footer": {
+    "note": "Dibangun dengan Next.js dan Tailwind CSS oleh Kevin Sultana Herman."
+  },
   "contact": {
     "title": "Mari Berdiskusi",
     "accent": "Bersama",
@@ -364,6 +390,7 @@
     "emailPlaceholder": "Masukkan email Anda",
     "message": "Pesan",
     "messagePlaceholder": "Tuliskan pesan Anda di sini...",
+    "loading": "Mengirim...",
     "send": "Kirim Pesan",
     "successTitle": "Pesan Terkirim!",
     "successMessage": "Terima kasih telah menghubungi. Saya akan segera membalas pesan Anda.",

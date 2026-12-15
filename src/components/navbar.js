@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Home,
@@ -20,15 +20,15 @@ import ThemeToggle from "./theme-toggle";
 export default function Navbar({ locale = "en", dict = {} }) {
   const [activeSection, setActiveSection] = useState("home");
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const { theme, resolvedTheme, setTheme } = useTheme();
 
   const isClickScrolling = useRef(false);
   const timeoutRef = useRef(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     const handleIntersection = (entries) => {

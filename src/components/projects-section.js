@@ -72,23 +72,23 @@ const getTechIcon = (tag) => {
 
 const getTagIcon = (tag) => {
   const tagIcons = {
-    "Mobile Development": Smartphone,
-    "Mobile App": Smartphone,
-    Android: Smartphone,
-    iOS: Smartphone,
-    "Landing Page": LayoutDashboard,
-    "Company Profile": BriefcaseBusiness,
-    Frontend: MonitorSmartphone,
-    "Final Project": FolderCode,
-    "Non-profit": HandHeart,
-    "E-commerce": ShoppingBag,
-    "E-commerce Platform": ShoppingBag,
-    Midtrans: CreditCard,
-    SaaS: LayoutDashboard,
-    Hacktiv8: GraduationCap,
-    "React Native": Smartphone,
-    Vite: Layers3,
-    Prisma: BadgeCheck,
+    "Mobile Development": <Smartphone className="h-3.5 w-3.5" />,
+    "Mobile App": <Smartphone className="h-3.5 w-3.5" />,
+    Android: <Smartphone className="h-3.5 w-3.5" />,
+    iOS: <Smartphone className="h-3.5 w-3.5" />,
+    "Landing Page": <LayoutDashboard className="h-3.5 w-3.5" />,
+    "Company Profile": <BriefcaseBusiness className="h-3.5 w-3.5" />,
+    Frontend: <MonitorSmartphone className="h-3.5 w-3.5" />,
+    "Final Project": <FolderCode className="h-3.5 w-3.5" />,
+    "Non-profit": <HandHeart className="h-3.5 w-3.5" />,
+    "E-commerce": <ShoppingBag className="h-3.5 w-3.5" />,
+    "E-commerce Platform": <ShoppingBag className="h-3.5 w-3.5" />,
+    Midtrans: <CreditCard className="h-3.5 w-3.5" />,
+    SaaS: <LayoutDashboard className="h-3.5 w-3.5" />,
+    Hacktiv8: <GraduationCap className="h-3.5 w-3.5" />,
+    "React Native": <Smartphone className="h-3.5 w-3.5" />,
+    Vite: <Layers3 className="h-3.5 w-3.5" />,
+    Prisma: <BadgeCheck className="h-3.5 w-3.5" />,
   };
 
   return tagIcons[tag] || null;
@@ -96,7 +96,6 @@ const getTagIcon = (tag) => {
 
 function TagIcon({ tag }) {
   const iconUrl = getTechIcon(tag);
-  const Icon = getTagIcon(tag);
 
   if (iconUrl) {
     return (
@@ -104,11 +103,7 @@ function TagIcon({ tag }) {
     );
   }
 
-  if (Icon) {
-    return <Icon className="h-3.5 w-3.5" />;
-  }
-
-  return null;
+  return getTagIcon(tag);
 }
 
 function BrowserMockFrame({ title, image, displayUrl, isMobile, category }) {

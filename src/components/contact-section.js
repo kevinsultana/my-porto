@@ -61,7 +61,9 @@ export default function ContactSection({ dict, label, socialLinks }) {
 
       <div className="mt-8 flex justify-center">
         <a
-          href={emailHref}
+          href={"https://wa.me/6285718159757"}
+          target="_blank"
+          rel="noopener noreferrer"
           className="rounded-full border border-accent px-6 py-3 text-sm font-medium text-accent transition-colors hover:bg-chip"
         >
           {dict?.cta || "Say hello"}

@@ -279,7 +279,7 @@
           "Midtrans Payment"
         ],
         "impact": "Seamless Midtrans payment gateway and MinIO object storage integration with ACID transactional safety.",
-        "displayUrl": "reachablegoods.store",
+        "displayUrl": "reachablegoods.kevinsultana.my.id",
         "isMobile": false,
         "technologies": [
           "Next.js",
@@ -290,8 +290,8 @@
           "Minio"
         ],
         "image": "/images/reachablegoods.png",
-        "link": "https://reachablegoods.store/",
-        "liveDemoUrl": "https://reachablegoods.store/",
+        "link": "https://reachablegoods.kevinsultana.my.id",
+        "liveDemoUrl": "https://reachablegoods.kevinsultana.my.id",
         "githubUrl": null,
         "tags": [
           "Next.js",
